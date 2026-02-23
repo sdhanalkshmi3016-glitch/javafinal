@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Manager</title>
+    <style>
+        body{
+            font-family: Arial;
+            background-color:#f2f2f2;
+            text-align:center;
+            background-color: aquamarine;
+     }
+        .container{
+            background:white;
+            width:400px;
+            margin:20px auto;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+        input{
+            padding:8px;
+            margin:5px;
+            width:90%;
+        }
+        button{
+            padding:8px 12px;
+            margin:5px;
+            border:none;
+            background:blue;
+            color:white;
+            border-radius:5px;
+            cursor:pointer;
+        }
+        button:hover{
+            background:darkblue;
+        }
+        #output{
+            margin-top:15px;
+            text-align:left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form">
+    <h2>Employee Manager</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="number" id="salary" placeholder="Enter Salary">
+ 
+
+    <button onclick="addEmployee()">Add Employee</button>
+    <button onclick="deleteEmployee()">Delete Employee</button>
+    <button onclick="showEmployees()">Show Employees</button>
+    <button onclick="averageSalary()">Average Salary</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+
+let employees = [];
+
+function addEmployee(){
+    let name = document.getElementById("name").value;
+    let salary = document.getElementById("salary").value;
+
+    if(name === "" || salary === ""){
+        alert("Please enter name and salary");
+        return;
+    }
+
+    employees.push({name:name, salary:parseFloat(salary)});
+    alert("Employee Added Successfully");
+
+    document.getElementById("name").value="";
+    document.getElementById("salary").value="";
+}
+
+function deleteEmployee(){
+    let name = document.getElementById("name").value;
+
+    if(name === ""){
+        alert("Enter name to delete");
+        return;
+    }
+
+    employees = employees.filter(emp => emp.name !== name);
+    alert("Employee Deleted (if existed)");
+}
+
+function showEmployees(){
+    let output = document.getElementById("output");
+    output.innerHTML = "<h3>Employee List:</h3>";
+
+    if(employees.length === 0){
+        output.innerHTML += "No Employees Found";
+        return;
+    }
+
+    employees.forEach(emp => {
+        output.innerHTML += "Name: " + emp.name + 
+                            " | Salary: ₹" + emp.salary + "<br>";
+    });
+}
+
+function averageSalary(){
+    let output = document.getElementById("output");
+
+    if(employees.length === 0){
+        output.innerHTML = "No Employees to Calculate Average";
+        return;
+    }
+
+    let total = 0;
+    employees.forEach(emp => {
+        total += emp.salary;
+    });
+
+    let avg = total / employees.length;
+
+    output.innerHTML = "<h3>Average Salary: ₹" + avg.toFixed(2) + "</h3>";
+}
+
+</script>
+
+</body>
+</html>
